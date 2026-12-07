@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zainab Taleb | Portfolio</title>
+    <title>Zainab Taleb | AI & Computer Engineering</title>
 
     <style>
         * {
@@ -18,7 +18,7 @@
             --bg: #0b0b16;
             --card: #151526;
             --purple: #a855f7;
-            --light-purple: #c084fc;
+            --light: #c084fc;
             --text: #b8b8c9;
             --border: #292943;
         }
@@ -35,11 +35,12 @@
         }
 
         /* Navigation */
+
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(11, 11, 22, 0.95);
+            background: rgba(11, 11, 22, 0.96);
             border-bottom: 1px solid var(--border);
         }
 
@@ -74,20 +75,31 @@
             transition: 0.3s;
         }
 
-        .nav-links a:hover {
-            color: var(--light-purple);
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--light);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
         }
 
         /* Hero */
+
         .hero {
             max-width: 1150px;
-            min-height: 620px;
+            min-height: 650px;
             margin: auto;
             padding: 90px 25px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 40px;
+            gap: 60px;
         }
 
         .hero-content {
@@ -95,9 +107,9 @@
         }
 
         .welcome {
-            color: var(--light-purple);
-            letter-spacing: 3px;
+            color: var(--light);
             font-size: 13px;
+            letter-spacing: 3px;
             font-weight: bold;
         }
 
@@ -113,9 +125,15 @@
         }
 
         .hero h2 {
-            color: #d8b4fe;
+            color: var(--light);
             font-size: 23px;
             margin-bottom: 18px;
+        }
+
+        .typing {
+            color: var(--light);
+            border-right: 2px solid var(--purple);
+            padding-right: 5px;
         }
 
         .hero-description {
@@ -150,7 +168,7 @@
 
         .secondary {
             border: 1px solid var(--purple);
-            color: var(--light-purple);
+            color: var(--light);
         }
 
         .secondary:hover {
@@ -169,27 +187,31 @@
         }
 
         .social-links a:hover {
-            color: var(--light-purple);
+            color: var(--light);
         }
 
-        .circle {
-            width: 230px;
-            height: 230px;
-            border: 2px solid var(--purple);
+        /* Profile Photo */
+
+        .profile-container {
+            flex-shrink: 0;
+            width: 310px;
+            height: 310px;
             border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 0 60px rgba(168, 85, 247, 0.2);
+            padding: 8px;
+            background: linear-gradient(135deg, var(--purple), #4c1d95);
+            box-shadow: 0 0 65px rgba(168, 85, 247, 0.25);
         }
 
-        .circle span {
-            font-size: 65px;
-            color: var(--light-purple);
-            font-weight: bold;
+        .profile-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--bg);
         }
 
-        /* General Sections */
+        /* Sections */
+
         .section {
             max-width: 1150px;
             margin: auto;
@@ -202,7 +224,7 @@
         }
 
         .section-heading p {
-            color: var(--light-purple);
+            color: var(--light);
             font-size: 13px;
             letter-spacing: 3px;
             font-weight: bold;
@@ -214,8 +236,9 @@
         }
 
         /* About */
+
         .about-card {
-            max-width: 800px;
+            max-width: 850px;
             margin: auto;
             padding: 35px;
             background: var(--card);
@@ -224,7 +247,7 @@
         }
 
         .about-card h3 {
-            color: var(--light-purple);
+            color: var(--light);
             font-size: 23px;
             margin-bottom: 15px;
         }
@@ -234,9 +257,10 @@
         }
 
         /* Skills */
+
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
 
@@ -255,18 +279,18 @@
         }
 
         .skill-card h3 {
-            color: var(--light-purple);
-            font-size: 17px;
+            color: var(--light);
+            font-size: 18px;
             margin-bottom: 15px;
         }
 
         .skill-card p {
             color: var(--text);
             padding: 5px 0;
-            border-bottom: 1px solid var(--border);
         }
 
         /* Projects */
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -283,6 +307,7 @@
 
         .project-number {
             color: var(--purple);
+            font-size: 13px;
             font-weight: bold;
             margin-bottom: 12px;
         }
@@ -306,14 +331,14 @@
 
         .tags span {
             background: #29213e;
-            color: var(--light-purple);
+            color: var(--light);
             font-size: 12px;
             padding: 5px 10px;
             border-radius: 5px;
         }
 
         .project-link {
-            color: var(--light-purple);
+            color: var(--light);
             font-weight: bold;
         }
 
@@ -322,34 +347,32 @@
         }
 
         /* Experience */
-        .timeline {
-            max-width: 750px;
-            margin: auto;
+
+        .experience-grid {
             display: grid;
-            gap: 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
         }
 
-        .timeline-card {
+        .experience-card {
             background: var(--card);
+            border: 1px solid var(--border);
             border-left: 3px solid var(--purple);
-            border-radius: 8px;
-            padding: 25px;
+            padding: 28px;
+            border-radius: 10px;
         }
 
-        .timeline-card span {
-            color: var(--light-purple);
-            font-size: 13px;
+        .experience-card h3 {
+            color: var(--light);
+            margin-bottom: 10px;
         }
 
-        .timeline-card h3 {
-            margin: 8px 0;
-        }
-
-        .timeline-card p {
+        .experience-card p {
             color: var(--text);
         }
 
         /* Contact */
+
         .contact-section {
             text-align: center;
         }
@@ -362,11 +385,12 @@
         .contact-buttons {
             display: flex;
             justify-content: center;
-            flex-wrap: wrap;
             gap: 15px;
+            flex-wrap: wrap;
         }
 
         /* Footer */
+
         footer {
             text-align: center;
             padding: 25px;
@@ -376,34 +400,66 @@
             font-size: 13px;
         }
 
+        /* Scroll Animation */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Responsive */
+
         @media (max-width: 900px) {
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .hero {
+                gap: 30px;
             }
 
-            .circle {
-                width: 170px;
-                height: 170px;
+            .profile-container {
+                width: 240px;
+                height: 240px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 650px) {
             .navbar {
-                flex-direction: column;
-                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .menu-btn {
+                display: block;
             }
 
             .nav-links {
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 12px 18px;
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 0;
+            }
+
+            .nav-links.open {
+                display: flex;
             }
 
             .hero {
-                flex-direction: column;
+                flex-direction: column-reverse;
                 text-align: center;
-                padding: 70px 20px;
+                padding: 65px 20px;
+            }
+
+            .profile-container {
+                width: 210px;
+                height: 210px;
             }
 
             .buttons,
@@ -417,12 +473,20 @@
             }
 
             .projects-grid,
-            .skills-grid {
+            .skills-grid,
+            .experience-grid {
                 grid-template-columns: 1fr;
             }
 
             .section-heading h2 {
                 font-size: 29px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
@@ -435,7 +499,11 @@
         <nav class="navbar">
             <a href="#home" class="logo">Zainab<span>.</span></a>
 
-            <ul class="nav-links">
+            <button class="menu-btn" id="menuBtn"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">☰</button>
+
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -446,39 +514,60 @@
         </nav>
     </header>
 
-    <!-- Home -->
+    <!-- Hero -->
     <section class="hero" id="home">
+
         <div class="hero-content">
             <p class="welcome">WELCOME TO MY PORTFOLIO</p>
 
             <h1>Hi, I'm <span>Zainab Taleb</span></h1>
 
-            <h2>Computer Engineering Graduate</h2>
+            <h2>
+                Computer Engineering Graduate
+            </h2>
+
+            <h2>
+                <span class="typing" id="typing"></span>
+            </h2>
 
             <p class="hero-description">
-                Passionate about technology, programming, and artificial
-                intelligence. I enjoy learning new technologies and
-                building projects that turn ideas into reality.
+                I'm passionate about Artificial Intelligence,
+                Machine Learning, and software development.
+                I enjoy exploring new technologies, developing
+                practical projects, and turning ideas into
+                intelligent solutions.
             </p>
 
             <div class="buttons">
-                <a href="#projects" class="btn primary">View My Projects</a>
-                <a href="#contact" class="btn secondary">Contact Me</a>
+                <a href="#projects" class="btn primary">
+                    Explore My Projects
+                </a>
+
+                <a href="#contact" class="btn secondary">
+                    Get In Touch
+                </a>
             </div>
 
             <div class="social-links">
-                <a href="https://github.com/Engineer-ZainabTaleb" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/zainab-taleb22/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Engineer-ZainabTaleb"
+                   target="_blank">GitHub ↗</a>
+
+                <a href="https://www.linkedin.com/in/zainab-taleb22/"
+                   target="_blank">LinkedIn ↗</a>
             </div>
         </div>
 
-        <div class="circle">
-            <span>&lt;/&gt;</span>
+        <!-- Add your photo here -->
+        <div class="profile-container">
+            <img src="profile.jpg"
+                 alt="Zainab Taleb profile photo">
         </div>
+
     </section>
 
     <!-- About -->
-    <section class="section" id="about">
+    <section class="section reveal" id="about">
+
         <div class="section-heading">
             <p>GET TO KNOW ME</p>
             <h2>About <span>Me</span></h2>
@@ -486,66 +575,105 @@
 
         <div class="about-card">
             <h3>Who Am I?</h3>
+
             <p>
-                I'm a Computer Engineering graduate with a strong interest
-                in technology and software development.
+                I'm a Computer Engineering graduate interested
+                in Artificial Intelligence, Machine Learning,
+                and software development.
 
-                I enjoy exploring Artificial Intelligence, Machine Learning,
-                and web development through practical projects and continuous
-                learning.
+                <br><br>
 
-                My goal is to keep improving my technical skills and build
-                meaningful solutions using technology.
+                My learning journey includes working on practical
+                projects involving Deep Learning, Computer Vision,
+                Large Language Models, and AI-powered applications.
+
+                <br><br>
+
+                I also have experience in education and programming,
+                which has helped me develop problem-solving,
+                communication, and technical skills.
+
+                <br><br>
+
+                I'm always looking for opportunities to learn,
+                experiment with new technologies, and create
+                meaningful solutions.
             </p>
         </div>
+
     </section>
 
     <!-- Skills -->
-    <section class="section" id="skills">
+    <section class="section reveal" id="skills">
+
         <div class="section-heading">
-            <p>WHAT I WORK WITH</p>
-            <h2>My <span>Skills</span></h2>
+            <p>MY TECHNICAL BACKGROUND</p>
+            <h2>Technical <span>Skills</span></h2>
         </div>
 
         <div class="skills-grid">
+
+            <div class="skill-card">
+                <h3>Artificial Intelligence</h3>
+                <p>Machine Learning</p>
+                <p>Deep Learning</p>
+                <p>Computer Vision</p>
+                <p>Natural Language Processing</p>
+                <p>Large Language Models</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>AI Development</h3>
+                <p>LangChain</p>
+                <p>RAG Applications</p>
+                <p>AI Agents & Tool Calling</p>
+                <p>ChromaDB</p>
+                <p>Gradio</p>
+            </div>
+
             <div class="skill-card">
                 <h3>Programming</h3>
                 <p>Python</p>
                 <p>JavaScript</p>
                 <p>PHP</p>
                 <p>HTML & CSS</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>AI & Machine Learning</h3>
-                <p>Machine Learning</p>
-                <p>Deep Learning</p>
-                <p>Computer Vision</p>
-                <p>NLP & LLMs</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Frameworks & Libraries</h3>
-                <p>TensorFlow</p>
-                <p>Scikit-learn</p>
-                <p>YOLOv8</p>
                 <p>React</p>
             </div>
 
             <div class="skill-card">
-                <h3>AI Development & Tools</h3>
-                <p>LangChain</p>
-                <p>ChromaDB</p>
-                <p>Gradio</p>
-                <p>Git & GitHub</p>
+                <h3>ML Frameworks</h3>
+                <p>TensorFlow</p>
+                <p>Scikit-learn</p>
+                <p>YOLOv8</p>
+                <p>NumPy</p>
+                <p>Pandas</p>
             </div>
+
+            <div class="skill-card">
+                <h3>Tools & Platforms</h3>
+                <p>Git & GitHub</p>
+                <p>VS Code</p>
+                <p>Google Colab</p>
+                <p>Jupyter Notebook</p>
+                <p>LangSmith</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Professional Skills</h3>
+                <p>Problem Solving</p>
+                <p>Continuous Learning</p>
+                <p>Technical Communication</p>
+                <p>Education & Programming</p>
+            </div>
+
         </div>
     </section>
 
     <!-- Projects -->
-    <section class="section" id="projects">
+    <section class="section reveal" id="projects">
+
         <div class="section-heading">
-            <p>MY RECENT WORK</p>
+            <p>WHAT I'VE BEEN BUILDING</p>
             <h2>Featured <span>Projects</span></h2>
         </div>
 
@@ -553,15 +681,24 @@
 
             <div class="project-card">
                 <div class="project-number">01 / AI AGENTS</div>
+
                 <h3>AI-Powered HR Assistant</h3>
+
                 <p>
-                    An AI-powered assistant designed to handle HR inquiries
-                    using tools and conversational AI.
+                    An AI-powered HR assistant that handles
+                    employee inquiries through specialized
+                    tools, conversational AI, and controlled
+                    tool execution.
                 </p>
+
                 <div class="tags">
-                    <span>Python</span><span>LangChain</span>
-                    <span>Gemini</span><span>Gradio</span>
+                    <span>Python</span>
+                    <span>LangChain</span>
+                    <span>Gemini</span>
+                    <span>Gradio</span>
+                    <span>LangSmith</span>
                 </div>
+
                 <a class="project-link"
                    href="https://github.com/Engineer-ZainabTaleb/AI-Powered-HR-Assistant"
                    target="_blank">View on GitHub →</a>
@@ -569,15 +706,23 @@
 
             <div class="project-card">
                 <div class="project-number">02 / GENERATIVE AI</div>
+
                 <h3>RAG Document Assistant</h3>
+
                 <p>
-                    A document question-answering application using
-                    Retrieval-Augmented Generation.
+                    A document question-answering application
+                    that retrieves relevant information from
+                    uploaded documents using vector search
+                    and language models.
                 </p>
+
                 <div class="tags">
-                    <span>Python</span><span>LangChain</span>
-                    <span>ChromaDB</span><span>Gemini</span>
+                    <span>Python</span>
+                    <span>LangChain</span>
+                    <span>ChromaDB</span>
+                    <span>Gemini</span>
                 </div>
+
                 <a class="project-link"
                    href="https://github.com/Engineer-ZainabTaleb/RAG-Document-Assistant"
                    target="_blank">View on GitHub →</a>
@@ -585,15 +730,22 @@
 
             <div class="project-card">
                 <div class="project-number">03 / COMPUTER VISION</div>
+
                 <h3>Hard Hat Detection</h3>
+
                 <p>
-                    A computer vision project using YOLOv8 to detect
-                    helmets, heads, and people.
+                    A computer vision project using YOLOv8
+                    to detect helmets, heads, and people
+                    in images and video streams.
                 </p>
+
                 <div class="tags">
-                    <span>Python</span><span>YOLOv8</span>
+                    <span>Python</span>
+                    <span>YOLOv8</span>
+                    <span>OpenCV</span>
                     <span>Computer Vision</span>
                 </div>
+
                 <a class="project-link"
                    href="https://github.com/Engineer-ZainabTaleb/Hard-Hat-Detection-YOLOv8"
                    target="_blank">View on GitHub →</a>
@@ -601,15 +753,23 @@
 
             <div class="project-card">
                 <div class="project-number">04 / MACHINE LEARNING</div>
+
                 <h3>Credit Card Fraud Detection</h3>
+
                 <p>
-                    A machine learning project focused on identifying
-                    potentially fraudulent transactions.
+                    An anomaly detection project focused
+                    on identifying potentially fraudulent
+                    credit card transactions using
+                    machine learning techniques.
                 </p>
+
                 <div class="tags">
-                    <span>Python</span><span>Scikit-learn</span>
-                    <span>Anomaly Detection</span>
+                    <span>Python</span>
+                    <span>Scikit-learn</span>
+                    <span>LOF</span>
+                    <span>Machine Learning</span>
                 </div>
+
                 <a class="project-link"
                    href="https://github.com/Engineer-ZainabTaleb/anomaly-detection-credit-card-"
                    target="_blank">View on GitHub →</a>
@@ -618,45 +778,67 @@
         </div>
     </section>
 
-    <!-- Experience -->
-    <section class="section" id="experience">
+    <!-- Experience and Education -->
+    <section class="section reveal" id="experience">
+
         <div class="section-heading">
             <p>MY BACKGROUND</p>
             <h2>Education & <span>Experience</span></h2>
         </div>
 
-        <div class="timeline">
-            <div class="timeline-card">
-                <span>2024 – 2025</span>
-                <h3>Technology Teacher</h3>
-                <p>Al Safaa School – Akkar</p>
+        <div class="experience-grid">
+
+            <div class="experience-card">
+                <h3>🎓 Computer Engineering</h3>
                 <p>
-                    Teaching technology and helping students develop
-                    their digital and technical skills.
+                    Computer Engineering graduate with an
+                    academic background in programming,
+                    computing, and engineering principles.
                 </p>
             </div>
 
-            <div class="timeline-card">
-                <span>Education</span>
-                <h3>Computer Engineering</h3>
+            <div class="experience-card">
+                <h3>💻 Education & Programming</h3>
                 <p>
-                    Computer Engineering Graduate with an interest
-                    in software development and artificial intelligence.
+                    Experience in education and programming,
+                    developing technical knowledge and
+                    communicating programming concepts
+                    through practical learning.
                 </p>
             </div>
+
+            <div class="experience-card">
+                <h3>🤖 AI & Machine Learning</h3>
+                <p>
+                    Hands-on learning and project experience
+                    in Machine Learning, Deep Learning,
+                    Computer Vision, and Generative AI.
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <h3>🚀 Continuous Development</h3>
+                <p>
+                    Continuously exploring new technologies
+                    and developing practical projects to
+                    strengthen my software and AI skills.
+                </p>
+            </div>
+
         </div>
     </section>
 
     <!-- Contact -->
-    <section class="section contact-section" id="contact">
+    <section class="section contact-section reveal" id="contact">
+
         <div class="section-heading">
             <p>LET'S CONNECT</p>
             <h2>Get In <span>Touch</span></h2>
         </div>
 
         <p class="contact-description">
-            I'm always interested in learning, connecting,
-            and exploring new opportunities.
+            Interested in technology, AI, and new opportunities?
+            Let's connect and share ideas.
         </p>
 
         <div class="contact-buttons">
@@ -666,13 +848,106 @@
             <a href="https://www.linkedin.com/in/zainab-taleb22/"
                target="_blank" class="btn secondary">LinkedIn</a>
         </div>
+
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 Zainab Taleb. All Rights Reserved.</p>
-        <p>Designed & Built with HTML and CSS.</p>
+        <p>© <span id="year"></span> Zainab Taleb. All Rights Reserved.</p>
+        <p>Built with HTML, CSS & JavaScript.</p>
     </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Typing Animation
+        const typingElement = document.getElementById("typing");
+
+        const roles = [
+            "AI & Machine Learning Enthusiast",
+            "Deep Learning Explorer",
+            "Computer Vision Enthusiast",
+            "AI Application Developer"
+        ];
+
+        let roleIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+
+            if (!deleting) {
+                typingElement.textContent =
+                    currentRole.substring(0, charIndex + 1);
+
+                charIndex++;
+
+                if (charIndex === currentRole.length) {
+                    deleting = true;
+                    setTimeout(typeEffect, 1400);
+                    return;
+                }
+            } else {
+                typingElement.textContent =
+                    currentRole.substring(0, charIndex - 1);
+
+                charIndex--;
+
+                if (charIndex === 0) {
+                    deleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                }
+            }
+
+            setTimeout(typeEffect, deleting ? 45 : 85);
+        }
+
+        typeEffect();
+
+
+        // Mobile Navigation
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.textContent = "☰";
+            });
+        });
+
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach(section => {
+            observer.observe(section);
+        });
+
+
+        // Automatically Update Footer Year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
 
 </body>
 </html>
