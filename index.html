@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -343,6 +342,22 @@
       padding: 5px 10px;
       border-radius: 5px;
       font-size: .8rem;
+    }
+
+    /* Project Results */
+
+    .project-result {
+      color: var(--text);
+      font-size: .9rem;
+      background: var(--surface-light);
+      border-left: 3px solid var(--purple);
+      padding: 9px 12px;
+      margin: 0 0 18px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .project-result strong {
+      color: var(--purple);
     }
 
     .project-link {
@@ -757,13 +772,14 @@
 
         <div class="projects-grid">
 
+          <!-- AI-Powered HR Assistant -->
           <article class="project-card">
             <h3>AI-Powered HR Assistant</h3>
 
             <p>
-              An LLM-powered HR assistant that uses tool calling to respond to
-              employee questions about leave balances, interview information,
-              and HR policies, while applying employee-specific access controls.
+              An LLM-powered HR assistant that uses tool calling and mock employee
+              data to answer questions about leave balances, interview information,
+              and HR policies. Employee authorization is not presented as production-ready.
             </p>
 
             <div class="tech-stack">
@@ -782,6 +798,7 @@
             >View on GitHub →</a>
           </article>
 
+          <!-- RAG Document Assistant -->
           <article class="project-card">
             <h3>RAG Document Assistant</h3>
 
@@ -807,6 +824,7 @@
             >View on GitHub →</a>
           </article>
 
+          <!-- Hard Hat Detection -->
           <article class="project-card">
             <h3>Hard Hat Detection</h3>
 
@@ -823,6 +841,11 @@
               <span>OpenCV</span>
             </div>
 
+            <p class="project-result">
+              <strong>Test results:</strong> Precision 92.92% · Recall 59.06% ·
+              mAP@50 61.65% · mAP@50-95 40.39%
+            </p>
+
             <a
               href="https://github.com/Engineer-ZainabTaleb/Hard-Hat-Detection-YOLOv8"
               target="_blank"
@@ -831,6 +854,37 @@
             >View on GitHub →</a>
           </article>
 
+          <!-- Chest X-ray Classification -->
+          <article class="project-card">
+            <h3>Chest X-ray Pneumonia Classification</h3>
+
+            <p>
+              A CNN-based image classification project using TensorFlow and Keras
+              to classify chest X-ray images as Normal or Pneumonia.
+            </p>
+
+            <div class="tech-stack">
+              <span>Python</span>
+              <span>TensorFlow</span>
+              <span>Keras</span>
+              <span>CNN</span>
+              <span>Image Classification</span>
+            </div>
+
+            <p class="project-result">
+              <strong>Evaluation results:</strong> Accuracy 84.3% ·
+              Pneumonia recall 98%
+            </p>
+
+            <a
+              href="https://github.com/Engineer-ZainabTaleb/Chest_Xray_Pneumonia_Classification"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link"
+            >View on GitHub →</a>
+          </article>
+
+          <!-- Credit Card Anomaly Detection -->
           <article class="project-card">
             <h3>Credit Card Fraud Detection</h3>
 
@@ -845,6 +899,11 @@
               <span>Pandas</span>
               <span>Anomaly Detection</span>
             </div>
+
+            <p class="project-result">
+              <strong>Evaluation results:</strong> Precision 4.22% ·
+              Recall 84.69% · F1-score 8.04%
+            </p>
 
             <a
               href="https://github.com/Engineer-ZainabTaleb/anomaly-detection-credit-card-"
